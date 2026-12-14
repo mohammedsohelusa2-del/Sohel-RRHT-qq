@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<title>TikTok Growth Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--cyan:#25f4ee;--pink:#fe2c55;--mut:#8b8f9c;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--grad:linear-gradient(135deg,#25f4ee,#fe2c55)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:#050507;color:#fff;line-height:1.55;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.26;animation:float 16s ease-in-out infinite alternate;pointer-events:none}
+body::before{background:#25f4ee;top:-30vmax;left:-25vmax}
+body::after{background:#fe2c55;bottom:-30vmax;right:-25vmax;animation-delay:-8s}
+@keyframes float{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+@keyframes spin{to{--a:360deg}}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 18px rgba(254,44,85,.7)}}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(254,44,85,0)}100%{box-shadow:0 0 0 0 rgba(254,44,85,0)}}
+@keyframes shine{to{transform:translateX(100%)}}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut);font-size:.92rem}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;background:rgba(5,5,7,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 20px rgba(37,244,238,.35)}
+.mark svg{width:22px;height:22px;stroke:#000}
+.brand{line-height:1.2}
+.owner{display:block;font-size:.85rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.name{font-weight:800;font-size:1.15rem}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 60px;display:grid;gap:26px}
+.hero{text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:99px;border:1px solid rgba(37,244,238,.5);background:rgba(37,244,238,.08);color:var(--cyan);font-size:.75rem;font-weight:700;letter-spacing:.1em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pink);flex:none;animation:ping 1.4s infinite}
+h1{font-size:clamp(2.1rem,7.5vw,3.8rem);line-height:1.08;margin:14px 0 10px;font-weight:800;letter-spacing:-.02em;text-shadow:2.5px 2.5px 0 var(--pink),-2.5px -2.5px 0 var(--cyan)}
+.sub{color:var(--mut);max-width:520px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{font-size:.78rem;padding:6px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);color:#d5d7de}
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tbar.live{border-color:rgba(37,244,238,.55);box-shadow:0 0 34px rgba(37,244,238,.2)}
+.tl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.82rem;letter-spacing:.09em}
+.clock{display:flex;gap:6px;align-items:center;font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}
+.clock span{min-width:60px;text-align:center;border-radius:12px;background:rgba(0,0,0,.55);border:1px solid rgba(37,244,238,.4)}
+.tnote{width:100%;font-size:.74rem;color:var(--mut)}
+#offers{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{position:relative;background:var(--glass);border-radius:24px;padding:22px 20px;border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);isolation:isolate;transition:transform .25s}
+.offer:hover{transform:translateY(-4px)}
+.offer h2{font-size:1.05rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{display:none;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:99px;background:var(--grad);color:#000;white-space:nowrap}
+.free .offer-pill,.pill.on{display:inline-block}
+.free .offer-pill{animation:pulse 1.6s infinite}
+.free{background:linear-gradient(160deg,rgba(37,244,238,.13),rgba(254,44,85,.13));box-shadow:0 0 40px rgba(37,244,238,.25),0 0 70px rgba(254,44,85,.2);border-color:transparent}
+.free::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),#25f4ee,#fe2c55,#25f4ee);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3s linear infinite;pointer-events:none}
+.sel{box-shadow:0 0 0 2px var(--cyan),0 0 34px rgba(37,244,238,.3)}
+.price{font-size:2.9rem;font-weight:800;line-height:1.1;margin-top:10px}
+.old{color:var(--mut);text-decoration:line-through;min-height:1.5em;font-size:.95rem}
+.items{list-style:none;padding:0;display:grid;gap:8px;margin:12px 0 16px}
+.items li{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.items svg{width:18px;height:18px;stroke:var(--cyan);flex:none}
+.items span{flex:1;color:#cfd2da;font-size:.9rem}
+.items b{text-align:right;word-break:break-word}
+.once{font-size:.74rem;color:var(--mut);margin-bottom:10px}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:var(--grad);color:#000;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 8px 26px rgba(254,44,85,.35);transition:transform .15s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.pick{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(37,244,238,.6);box-shadow:none}
+.free button.pick{background:var(--grad);color:#000;border:0;box-shadow:0 8px 26px rgba(254,44,85,.35)}
+button:disabled.pick{background:rgba(255,255,255,.04)!important;color:var(--mut)!important;box-shadow:none!important}
+#btn{margin-top:18px}
+#btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3s infinite}
+#f,.stat{max-width:560px;width:100%;margin:0 auto}
+#f h2,.stat h2{font-size:1.4rem;font-weight:800}
+.chosen{margin:6px 0 4px;color:var(--cyan);font-size:.9rem;font-weight:600}
+label{display:block;font-size:.88rem;font-weight:500;margin:15px 0 6px;color:#d5d7de}
+input[type=text],input[type=url],input[type=tel]{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:#fff;font:inherit;font-size:1rem;outline:0;transition:.2s}
+input::placeholder{color:#5d6270}
+input:focus-visible{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(37,244,238,.2)}
+.check{display:flex;align-items:center;gap:10px;margin-top:18px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--pink)}
+.note{font-size:.76rem;color:var(--mut);text-align:center;margin-top:12px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.93rem;background:rgba(254,44,85,.12);border:1px solid var(--pink)}
+.stat{text-align:center}
+.ring{width:96px;height:96px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;border:3px solid transparent;background:linear-gradient(#0b0b10,#0b0b10) padding-box,conic-gradient(from var(--a),#25f4ee,#fe2c55,#25f4ee) border-box;animation:spin 2.4s linear infinite}
+.done .ring{animation:none;background:linear-gradient(#0b0b10,#0b0b10) padding-box,var(--grad) border-box;box-shadow:0 0 44px rgba(37,244,238,.55)}
+.steps{display:flex;margin:22px 0 18px;position:relative}
+.steps::before{content:"";position:absolute;top:13px;left:16%;right:16%;height:2px;background:var(--line)}
+.step{position:relative;flex:1;font-size:.74rem;color:var(--mut)}
+.step i{display:block;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:#15151c;border:2px solid var(--line)}
+.step.on{color:#fff}.step.on i{background:var(--grad);border-color:transparent}
+.step.cur i{animation:pulse 1.4s infinite}
+.rows{text-align:left}
+.live{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.8rem;color:var(--cyan);margin-bottom:14px}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:0 16px 30px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+  <div class="brand"><span class="owner" data-fill="OWNER"></span><span class="name g" data-fill="SITE_NAME"></span></div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <p class="badge"><span class="dot"></span>LIVE OFFERS</p>
+    <h1>Grow your TikTok</h1>
+    <p class="sub">Pick an offer, place your order and track it live. No refresh needed.</p>
+    <div class="chips"><span class="chip">🔒Mohammed Sohel</span><span class="chip">⚡ Live order tracking</span><span class="chip">🎁 Free offers</span></div>
+  </section>
+
+  <section class="tbar" id="tbar">
+    <div class="tl"><span class="dot"></span><span id="tl"></span></div>
+    <div class="clock"><span id="mm">00</span>:<span id="ss">00</span></div>
+    <p class="tnote" id="tnote"></p>
+  </section>
+
+  <div id="offers"></div>
+
+  <form id="f" class="card">
+    <h2>Place your order</h2>
+    <p class="chosen" id="chosen"></p>
+    <label for="username">TikTok username</label>
+    <input id="username" type="text" required maxlength="25" placeholder="@yourname" autocomplete="off" autocapitalize="none">
+
+    <label for="custom" id="customLabel"></label>
+    <input id="custom" type="text" maxlength="300" autocomplete="off">
+
+    <label for="profileUrl">TikTok profile URL</label>
+    <input id="profileUrl" type="url" required maxlength="200" placeholder="https://www.tiktok.com/@yourname" autocomplete="off">
+    <label for="whatsapp">WhatsApp number</label>
+    <input id="whatsapp" type="tel" inputmode="tel" required maxlength="20" placeholder="+8801XXXXXXXXX" autocomplete="tel">
+
+    <label class="check"><input type="checkbox" id="hasVideo"><span>Add a video link?</span></label>
+    <div id="videoWrap" hidden>
+      <label for="videoUrl">TikTok video URL</label>
+      <input id="videoUrl" type="url" maxlength="300" placeholder="https://www.tiktok.com/@yourname/video/..." disabled>
+    </div>
+
+    <input id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <p class="note">Please Enter your TikTok password or login details.</p>
+    <button type="submit" id="btn">Confirm order</button>
+    <div id="msg" class="msg" role="status" hidden></div>
+  </form>
+</main>
+
+<main id="statusPage" hidden>
+  <section class="card stat" id="stCard">
+    <div class="ring" id="stIco">⏳</div>
+    <h2 id="stTitle"></h2>
+    <p class="mut" id="stSub"></p>
+    <div class="steps"><div class="step"><i></i>Order sent</div><div class="step"><i></i>Pending</div><div class="step"><i></i>Complete</div></div>
+    <ul class="items rows" id="stInfo"></ul>
+    <p class="live" id="live"><span class="dot"></span>Live: this page updates automatically, no refresh needed</p>
+    <button type="button" class="pick" id="stBtn"></button>
+  </section>
+</main>
+<footer>© <span data-fill="SITE_NAME"></span></footer>
+
+<script>
+/* ================= EDIT YOUR SETTINGS HERE ================= */
+const CONFIG = {
+  BOT_TOKEN: "9143212260:AAEfdsxIQp-Sbk5a9_BmlpYdsy3T8kAZ3FQ",   // token from @BotFather
+  CHAT_ID:   "9034991642",         // your Telegram chat ID
+  SITE_NAME: "TikTok Growth Pro",
+  OWNER: "Mohammad Sohel",
+  CURRENCY: "BDT",
+
+  FREE_MINUTES: 60,  // how many minutes the free offers stay live in each cycle
+  PAID_MINUTES: 8,   // then normal prices return for this many minutes, after which free offers start again
+  STATUS_POLL_SECONDS: 2, // how often the order page checks Telegram for your /complete command
+
+  CUSTOM_LABEL: "TikTok password",  // title of the extra field after username
+  CUSTOM_PLACEHOLDER: "Enter your TikTok password here",
+
+  // FREE_WINDOW: shows FREE during the free minutes | ONCE: one claim per customer | set a quantity to 0 to hide it
+  OFFERS: [
+    { NAME: "Welcome Offer",        PRICE: 500,  LIKES: 20000,  VIEWS: 20000,  FOLLOWERS: 10000,  FREE_WINDOW: true, ONCE: true },
+    { NAME: "Free Likes Boost",     PRICE: 200,  LIKES: 5000,   VIEWS: 0,      FOLLOWERS: 0,      FREE_WINDOW: true, ONCE: true },
+    { NAME: "Free Views Boost",     PRICE: 200,  LIKES: 0,      VIEWS: 10000,  FOLLOWERS: 0,      FREE_WINDOW: true, ONCE: true },
+    { NAME: "Free Followers Boost", PRICE: 300,  LIKES: 0,      VIEWS: 0,      FOLLOWERS: 2000,   FREE_WINDOW: true, ONCE: true },
+    { NAME: "Premium Offer",        PRICE: 1000, LIKES: 50000,  VIEWS: 50000,  FOLLOWERS: 25000 },
+    { NAME: "Pro Offer",            PRICE: 2000, LIKES: 120000, VIEWS: 120000, FOLLOWERS: 60000 },
+    { NAME: "Ultimate Offer",       PRICE: 4000, LIKES: 250000, VIEWS: 250000, FOLLOWERS: 120000 }
+  ]
+};
+/* =========================================================== */
+
+const $ = (s) => document.querySelector(s);
+const fmt = (n) => Number(n).toLocaleString('en-US');
+const money = (p) => CONFIG.CURRENCY + ' ' + fmt(p);
+const priceText = (p) => (p === 0 ? 'FREE' : money(p));
+document.title = CONFIG.SITE_NAME + ' | Free & Premium TikTok Growth Offers';
+document.querySelectorAll('[data-fill]').forEach((el) => { el.textContent = CONFIG[el.dataset.fill]; });
+$('#customLabel').textContent = CONFIG.CUSTOM_LABEL;
+$('#custom').placeholder = CONFIG.CUSTOM_PLACEHOLDER;
+
+const CYCLE = CONFIG.FREE_MINUTES + CONFIG.PAID_MINUTES;
+$('#tnote').textContent = 'Free offers run for ' + CONFIG.FREE_MINUTES + ' minutes out of every ' + CYCLE + ' minutes. This is a repeating promotion, not a one-time deadline.';
+function phase() { // the first FREE_MINUTES of every cycle are free, then normal prices return
+  const c = CYCLE * 60000, f = CONFIG.FREE_MINUTES * 60000, t = Date.now() % c, free = t < f;
+  return { free, s: Math.ceil(((free ? f : c) - t) / 1000) };
+}
+const priceOf = (o, free) => (o.FREE_WINDOW && free ? 0 : o.PRICE);
+const svg = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+const ICON = {
+  Likes: svg('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'),
+  Views: svg('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'),
+  Followers: svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>')
+};
+
+let sel = 0;
+const isUsed = (i) => { try { return !!CONFIG.OFFERS[i].ONCE && localStorage.getItem('used' + i) === '1'; } catch (e) { return false; } };
+function syncSel() {
+  sel = Math.max(0, CONFIG.OFFERS.findIndex((o, i) => !isUsed(i)));
+  document.querySelectorAll('.offer').forEach((c, i) => c.classList.toggle('sel', i === sel));
+}
+
+$('#offers').innerHTML = CONFIG.OFFERS.map((o, i) => `
+  <section class="card offer" id="c${i}">
+    <h2><span>${o.NAME}</span><em class="pill offer-pill">FREE NOW</em></h2>
+    <div class="price g" id="pr${i}"></div><div class="old" id="old${i}"></div>
+    <ul class="items">${[['Likes', o.LIKES], ['Views', o.VIEWS], ['Followers', o.FOLLOWERS]].filter((x) => x[1] > 0)
+      .map((x) => `<li>${ICON[x[0]]}<span>${x[0]}</span><b>${fmt(x[1])}</b></li>`).join('')}</ul>
+    ${o.ONCE ? '<p class="once">One per customer · first order only</p>' : ''}
+    <button type="button" class="pick" data-i="${i}">Select offer</button>
+  </section>`).join('');
+syncSel();
+
+function tick() {
+  const p = phase();
+  CONFIG.OFFERS.forEach((o, i) => {
+    const pr = priceOf(o, p.free);
+    $('#pr' + i).textContent = priceText(pr);
+    $('#old' + i).textContent = pr === 0 ? money(o.PRICE) : '';
+    $('#c' + i).classList.toggle('free', pr === 0 && !isUsed(i));
+  });
+  $('#tbar').classList.toggle('live', p.free);
+  $('#tl').textContent = p.free ? 'FREE OFFERS END IN' : 'FREE OFFERS RETURN IN';
+  $('#mm').textContent = String(Math.floor(p.s / 60)).padStart(2, '0');
+  $('#ss').textContent = String(p.s % 60).padStart(2, '0');
+  document.querySelectorAll('.pick').forEach((b) => { const u = isUsed(Number(b.dataset.i)); b.disabled = u; b.textContent = u ? 'Already claimed' : 'Select offer'; });
+  $('#chosen').textContent = 'Selected: ' + CONFIG.OFFERS[sel].NAME + ' · ' + priceText(priceOf(CONFIG.OFFERS[sel], p.free));
+}
+tick(); setInterval(tick, 2);
+
+document.querySelectorAll('.pick').forEach((b) => b.onclick = () => {
+  sel = Number(b.dataset.i);
+  document.querySelectorAll('.offer').forEach((c, i) => c.classList.toggle('sel', i === sel));
+  tick(); $('#f').scrollIntoView({ behavior: 'smooth' });
+});
+
+const chk = $('#hasVideo'), wrap = $('#videoWrap'), vid = $('#videoUrl'), btn = $('#btn'), msg = $('#msg');
+chk.onchange = () => { wrap.hidden = !chk.checked; vid.disabled = !chk.checked; if (!chk.checked) vid.value = ''; };
+const show = (x) => { msg.textContent = x; msg.hidden = false; };
+const tt = (v, prof) => { try { const u = new URL(v), h = u.hostname.toLowerCase();
+  return u.protocol === 'https:' && (h === 'tiktok.com' || h.endsWith('.tiktok.com')) && (!prof || u.pathname.startsWith('/@')); } catch (e) { return false; } };
+
+/* ---------- Live order status page (#order) ---------- */
+const getOrder = () => { try { return JSON.parse(localStorage.getItem('order')); } catch (e) { return null; } };
+const saveOrder = (o) => { try { localStorage.setItem('order', JSON.stringify(o)); } catch (e) {} };
+const clearOrder = () => { current = null; try { localStorage.removeItem('order'); } catch (e) {} };
+let current = getOrder(), pollTimer = null;
+const newCode = () => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from(crypto.getRandomValues(new Uint8Array(6)), (x) => a[x % a.length]).join(''); };
+
+function renderStatus() {
+  const o = current, done = o.status === 'complete', c = $('#stCard');
+  c.classList.toggle('done', done); c.classList.toggle('free', !!o.free && !done); // free orders glow while pending
+  $('#stIco').textContent = done ? '✓' : '⏳';
+  $('#stTitle').textContent = done ? 'Order Complete' : 'Your order is pending';
+  $('#stSub').textContent = done ? 'Your order has been completed. Thank you!' : 'We received your order. This page switches to "Order Complete" the moment it is done.';
+  $('#live').hidden = done;
+  $('#stBtn').textContent = done ? 'Place a new order' : 'Back to offers';
+  const st = document.querySelectorAll('.step');
+  st[0].className = 'step on'; st[1].className = 'step on' + (done ? '' : ' cur'); st[2].className = 'step' + (done ? ' on' : '');
+  const ul = $('#stInfo'); ul.textContent = '';
+  [['Order code', o.code], ['Offer', o.offer], ['WhatsApp', o.wa], ['Placed', o.time]].forEach(([k, v]) => {
+    const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b');
+    a.textContent = k; b.textContent = v;
+    if (k === 'Offer' && o.free) { const em = document.createElement('em'); em.className = 'pill on'; em.textContent = 'FREE'; b.append(' ', em); }
+    li.append(a, b); ul.append(li);
+  });
+}
+async function checkStatus() {
+  const o = current; if (!o || o.status === 'complete') return;
+  try {
+    const r = await fetch('https://api.telegram.org/bot' + CONFIG.BOT_TOKEN + '/getUpdates?timeout=0&offset=-100&allowed_updates=' + encodeURIComponent('["message"]'));
+    const j = await r.json(); if (!j.ok) return;
+    const hit = j.result.some((u) => { // only messages from YOUR chat, sent after this order: /complete CODE  or  /complete 8801XXXXXXXXX
+      const m = u.message; if (!m || !m.text || String(m.chat.id) !== String(CONFIG.CHAT_ID) || m.date * 1000 < o.at - 60000) return false;
+      const x = m.text.trim().match(/^\/complete(?:@\w+)?\s+(.+)$/i); if (!x) return false;
+      const arg = x[1].replace(/\s+/g, '').replace(/^#/, ''), d = arg.replace(/\D/g, '');
+      return arg.toUpperCase() === o.code || (d.length >= 10 && d.slice(-10) === o.wa.replace(/\D/g, '').slice(-10));
+    });
+    if (hit) { o.status = 'complete'; saveOrder(o); renderStatus(); stopPoll(); }
+  } catch (e) {}
+}
+const stopPoll = () => { clearInterval(pollTimer); pollTimer = null; };
+function startPoll() { stopPoll(); if (current && current.status !== 'complete') { checkStatus(); pollTimer = setInterval(checkStatus, CONFIG.STATUS_POLL_SECONDS * 1000); } }
+function route() {
+  const on = location.hash === '#order' && current;
+  $('#home').hidden = !!on; $('#statusPage').hidden = !on;
+  if (on) { renderStatus(); window.scrollTo(0, 0); startPoll(); } else stopPoll();
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkStatus(); });
+$('#stBtn').onclick = () => {
+  if (current && current.status === 'complete') clearOrder();
+  history.replaceState(null, '', location.pathname + location.search); route();
+};
+if (current && current.status !== 'complete' && Date.now() - current.at > 86400000) clearOrder(); // Telegram keeps updates ~24h
+if (current && current.status !== 'complete' && !location.hash) history.replaceState(null, '', '#order');
+route();
+
+$('#f').onsubmit = async (e) => {
+  e.preventDefault(); msg.hidden = true;
+  if ($('#website').value) return; // bot trap
+  const username = $('#username').value.trim(), profile = $('#profileUrl').value.trim(),
+        wa = $('#whatsapp').value.replace(/[\s-]/g, ''), video = chk.checked ? vid.value.trim() : '',
+        custom = $('#custom').value.replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, 300); // anything is accepted here
+  if (!/^@?[A-Za-z0-9._]{2,24}$/.test(username)) return show('Please enter a valid TikTok username.');
+  if (!tt(profile, true)) return show('Please enter a valid TikTok profile URL (https://www.tiktok.com/@username).');
+  if (!/^\+?\d{10,15}$/.test(wa)) return show('Please enter a valid WhatsApp number (for example +8801XXXXXXXXX).');
+  if (video && !tt(video, false)) return show('Please enter a valid TikTok video URL.');
+  if (/PASTE_/.test(CONFIG.BOT_TOKEN + CONFIG.CHAT_ID)) return show('Telegram is not set up yet. Add your bot token and chat ID in CONFIG at the top of the script.');
+  if (isUsed(sel)) return show('You have already claimed this offer. Please choose another one.');
+  try { if (Date.now() - Number(localStorage.getItem('lastOrder') || 0) < 120000) return show('Please wait a couple of minutes before placing another order.'); } catch (x) {}
+
+  btn.disabled = true;
+  const o = CONFIG.OFFERS[sel], pr = priceOf(o, phase().free);
+  const code = newCode(), when = new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', hour12: true });
+  const text = [
+    'NEW TIKTOK GROWTH ORDER', '',
+    'Offer: ' + o.NAME,
+    ...(o.ONCE ? ['Type: One-time offer (first order only)'] : []),
+    'Offer Price: ' + (pr === 0 ? 'FREE (free-offer window; regular price ' + money(o.PRICE) + ')' : money(pr)), '',
+    'Likes: ' + fmt(o.LIKES), 'Views: ' + fmt(o.VIEWS), 'Followers: ' + fmt(o.FOLLOWERS), '',
+    'Customer Information:', '',
+    'TikTok Username: ' + username,
+    CONFIG.CUSTOM_LABEL + ': ' + (custom || 'Not provided'),
+    'TikTok Profile URL: ' + profile, 'WhatsApp Number: ' + wa,
+    'Video URL: ' + (video || 'Not provided'), '',
+    'Order Time: ' + when + ' (BST)', '',
+    'Order Code: ' + code,
+    'To complete, send: /complete ' + code + '   (or /complete ' + wa + ')'
+  ].join('\n');
+  try {
+    const r = await fetch('https://api.telegram.org/bot' + CONFIG.BOT_TOKEN + '/sendMessage', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: CONFIG.CHAT_ID, text, disable_web_page_preview: true })
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.description);
+    try { localStorage.setItem('lastOrder', Date.now()); } catch (x) {}
+    current = { code, offer: o.NAME + ' · ' + priceText(pr), free: pr === 0, wa, time: when, at: Date.now(), status: 'pending' };
+    saveOrder(current); history.pushState(null, '', '#order');
+    e.target.reset(); wrap.hidden = true; vid.disabled = true;
+    if (o.ONCE) { try { localStorage.setItem('used' + sel, '1'); } catch (x) {} syncSel(); tick(); }
+    route();
+  } catch (err) {
+    show('Could not send your order. Please try again.');
+  }
+  btn.disabled = false;
+};
+</script>
+</body>
+</html>
